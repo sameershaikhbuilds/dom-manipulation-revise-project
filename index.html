@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation</title>
+<style>
+  /* RESET */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(red, blue);
+  font-weight: 100;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: black;
+  color: white;
+  width: 100vw; 
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+
+.hero-content button {
+  padding: 0.7em 1.5em;
+  border: none;
+  background: orange;
+  color: white;
+  cursor: pointer;
+}
+
+/* SERVICES */
+.services {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.services h2{
+  color: gold;
+  font-weight: 900;
+}
+
+.cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+  margin-left: 40px;
+}
+
+.card {
+  background: #f5f5f5;
+  padding: 2rem;
+  width: 15rem;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1 class="logo"></h1>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Build Your Future</h1>
+      <p>Smart digital solutions for modern businesses</p>
+      <button>Get Started</button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <h2 id="hello">Our Services</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Modern responsive websites</p>
+      </div>
+
+      <div class="card">
+        <h3>AI Solutions</h3>
+        <p>Automation & smart systems</p>
+      </div>
+
+      <div class="cardz">
+        <h3>Cyber Security</h3>
+        <p>Protect your business data</p>
+        <img src="https://youtube.com/shorts/NhjJ5mJ5BkQ?si=19Z9tHMS6D2jIToH" alt="">
+        <p id="reme">simple Line </p>
+      </div>
+      
+      
+
+    </div>
+  </section>
+    <script>
+      let firstEl = document.querySelector(".cards");
+      
+      console.dir(firstEl.tagName);
+      console.dir(firstEl.innerText);
+      console.dir(firstEl.innerHTML);
+      console.dir(firstEl.textContent);
+      
+    // Attributes 
+    //getAttribute();
+    
+    let div = document.querySelector("h2");
+    
+    let ide = div.getAttribute("id");
+    
+    console.log(ide);
+    
+    //
+    
+    let img = document.querySelector("img");
+    
+    let att = img.getAttribute("src");
+
+    console.log(att);
+    
+    //setAttribute(attr,value);
+
+    let src = document.querySelector("img");
+    
+    let arrr = img.setAttribute("src","https://github.com/sameershaikhbuilds/premium-loading-screen");
+    
+    console.log(arrr);
+    
+    
+    //Style
+    
+    let divs = document.querySelector(".card");
+    
+    divs.style.backgroundColor ="green";
+    divs.style.fontSize = "20px";
+    
+    div.style.visibility = "hidden";
+    
+    divs.innerText = "Hello";
+    
+    //Insert Element 
+    
+    //Create Elements
+    let newBtn = document.createElement("button");
+    
+    newBtn.innerText = "Click Me";
+    
+    //node.append(newBtn); - Add to the end
+    
+    let divss = document.querySelector(".cardz");
+    
+    divss.append(newBtn);
+    
+    //node.prepend(newBtn) - Add at the start
+    
+    let newHead = document.createElement("h3");
+    
+    newHead.innerText = "499 Only";
+    
+    
+    let heading = document.querySelector(".cardz");
+
+    heading.prepend(newHead);
+    
+    //node.before(el); - add before element (outside)
+    
+    let newPara = document.createElement("p");
+
+    newPara.innerText = "Our Card";
+
+
+    let newParag = document.querySelector(".services");
+
+    newParag.prepend(newPara);
+    
+    newPara.style.color ="red";
+    
+    //node.after(el); - Add afyer the element (outside)
+    
+    let newHe = document.createElement("h4");
+
+    newHe.innerText = "Thanks for visiting.";
+
+
+    let newHeads = document.querySelector(".services");
+
+    newHeads.after(newHe);
+    
+    //node.delete() - removes the element
+    
+    let parara = document.querySelector("#reme");
+    
+    parara.remove();
+    
+  </script>
+</body>
+</html>
